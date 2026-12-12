@@ -1,0 +1,58 @@
+# To do list
+tasks = []
+
+while True:
+        try:
+
+            print('''
+        1. Add task
+        2. view task
+        3. Delete task
+        4. Exit''')
+            
+            user_choose = int(input("Taks -> ").lower())
+
+            if user_choose == 1:
+                to_do = (input("Enter Task to add: "))
+                with open("To_do_list.txt", 'a')as f:
+                     f.write(f"\n{to_do}")
+
+            elif user_choose == 2:
+                    
+                    with open("To_do_list.txt") as f:
+                        file = f.read()
+                        if file == "": 
+                            print("To do list khali hai !")
+
+                        else:
+                            print(f"Your tasks are\n{file}")
+
+            elif user_choose == 3:
+
+                with open ("To_do_list.txt") as l:
+                     to_do_read_blank = l.read()
+
+                if  to_do_read_blank == "":
+                     print("To do list Khali hai !")
+                
+                
+                else:
+                    remove_task = input("Enter to remove task: ")
+                    
+                    with open("To_do_list.txt", 'r') as x:
+                         to_do_remove = x.readlines()
+                         for task in to_do_remove:
+                            with open("To_do_list.txt", 'w') as rm:
+                                rm.write(to_do_remove)     
+                                print(f"Successfully remove {remove_task} task in to do list")
+                    
+                         else:
+                            print("Remove task list me nahi mila")
+
+            else:
+                break
+
+        except ValueError:
+             print("Enter Corect argument or Value")  
+print("Thanks for using") 
+
