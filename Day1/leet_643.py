@@ -1,6 +1,6 @@
 # 643. Maximum Average Subarray I
 # Easy
-# Topics
+# Topics 
 # premium lock icon
 # Companies
 # You are given an integer array nums consisting of n elements, 

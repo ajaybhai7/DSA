@@ -32,8 +32,7 @@ class Solution(object):
             max_num = max(max_num, curr_num)
             if right-left + 1 == k:
                 max_l.append(max_num)
-                left +=1
-                
+                left +=1         
         return max_l
 nums = [1,3,-1,-3,5,3,6,7]
 k = 3
