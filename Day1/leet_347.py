@@ -24,22 +24,14 @@ import heapq
 class Solution(object):
     def topkfrequent(self, nums, k):
         countD = {}
+        minhp = []
+        topk = []
         for n in nums:
             countD[n] = countD.get(n, 0)+1
-
-# Step 2: Min-Heap banao (size hamesha <= k rakhenge)
-        minhp = []
-
-# (freq, num) daalo -> Python pehli value (freq) dekh kar chhota upar rakhega
         for num, freq in countD.items():
             heapq.heappush(minhp, (freq, num))
-
-# Jaise hi size k se bada ho, sabse KAM frequency wala bahar nikal do
             if len(minhp) > k:
                 heapq.heappop(minhp)
-
-# Step 3: Ab heap mein sirf top k sabse zyada freq wale pairs bache hain   
-        topk = []
         while minhp:
             freq, num = heapq.heappop(minhp)
             topk.append(num)
