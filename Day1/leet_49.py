@@ -5,7 +5,7 @@ class Solution(object):
             key = "".join(sorted(word))
             if key not in group:
                 group[key] = []
-            group[key].append[word]
+            group[key].append(word)
         return list(group.values())
 
 strs = ["eat","tea","tan","ate","nat","bat"]
