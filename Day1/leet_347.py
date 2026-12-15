@@ -22,22 +22,21 @@
 import heapq
 
 class Solution(object):
-    def topkfrequent(self, nums, k):
-        countD = {}
-        minhp = []
-        topk = []
-        for n in nums:
-            countD[n] = countD.get(n, 0)+1
-
-        for num, freq in countD.items():
-            heapq.heappush(minhp, (freq,num))
-            if len(minhp) > k:
-                heapq.heappop(minhp)
-        while minhp:
-            freq, num = heapq.heappop(minhp)
-            topk.append(num)
-        return topk
+    def topKFrequent(self, nums, k):
+        dicd = {}
+        h = []
+        res = []
+        for x in nums:
+            dicd[x] = dicd.get(x, 0)+1
+        for freq, num in dicd.items():
+            heapq.heappush(h, (freq, num))
+            if len(h) > k:
+                heapq.heappop(h)
+        while h:
+            freq, num = heapq.heappop(h)
+            res.append(num)
+        return res
 nums = [1,2,1,2,1,2,3,1,3,2]
 k = 2
-ans = Solution().topkfrequent(nums, k)
+ans = Solution().topKFrequent(nums, k)
 print(ans)
