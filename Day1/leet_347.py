@@ -46,3 +46,19 @@ nums = [1,2,1,2,1,2,3,1,3,2]
 k = 2
 ans = Solution().topKFrequent(nums, k)
 print(ans)
+
+class Solution(object):
+    def topKFrequent(self, nums, k):
+        d = {}
+        h = []
+        res = []
+        for x in nums:
+            d[x] = d.get(x, 0)+1
+        for freq, num in d.items():
+            heapq.heappush(h, (freq, num))
+            if len(h) > k:
+                heapq.heappop(h)
+        while h:
+            freq, num = heapq.heappop(h)
+            res.append(num)
+        return res
