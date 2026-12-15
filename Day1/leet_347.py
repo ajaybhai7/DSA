@@ -30,7 +30,7 @@ class Solution(object):
             dicd[x] = dicd.get(x, 0)+1 # nums ke sare numbers ko nayi dictionary me
 # key[x] yani number aur sath vo kitni bar aaya hai uski freq yani value ke sath
 # append kar dita
-        for freq, num in dicd.items(): #dictionary ke ab sare item ke freq yani count
+        for num, freq in dicd.items(): #dictionary ke ab sare item ke freq yani count
 # aur jo hamara x tha yani nums ke number usko hum 
             heapq.heappush(h, (freq, num)) # heap queue me push kar denge pahle frq fir
 # value 
@@ -54,7 +54,7 @@ class Solution(object):
         res = []
         for x in nums:
             d[x] = d.get(x, 0)+1
-        for freq, num in d.items():
+        for num, freq in d.items():
             heapq.heappush(h, (freq, num))
             if len(h) > k:
                 heapq.heappop(h)
