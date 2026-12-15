@@ -31,9 +31,10 @@ class Solution(object):
 # key[x] yani number aur sath vo kitni bar aaya hai uski freq yani value ke sath
 # append kar dita
         for freq, num in dicd.items(): #dictionary ke ab sare item ke freq yani count
-# aur jo hamara x tha yani nums ke number 
-            heapq.heappush(h, (freq, num))
-            if len(h) > k:
+# aur jo hamara x tha yani nums ke number usko hum 
+            heapq.heappush(h, (freq, num)) # heap queue me push kar denge pahle frq fir
+# value 
+            if len(h) > k: # agar freq
                 heapq.heappop(h)
         while h:
             freq, num = heapq.heappop(h)
