@@ -39,9 +39,9 @@ class Solution(object):
         while h: # jabtak h bhara hai 
             freq, num = heapq.heappop(h) # freq ko hatate jana hai bas num ko chhodna last
 # num
-            res.append(num)
-            
-        return res
+            res.append(num)# aur jo num hai usko res jo output denge usme dal do
+
+        return res # last me retun kar do output ko
 nums = [1,2,1,2,1,2,3,1,3,2]
 k = 2
 ans = Solution().topKFrequent(nums, k)
