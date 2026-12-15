@@ -27,7 +27,8 @@ class Solution(object):
         h = []
         res = []
         for x in nums:
-            dicd[x] = dicd.get(x, 0)+1
+            dicd[x] = dicd.get(x, 0)+1 # nums ke sare numbers ko nayi dictionary me
+# key[x] yani number
         for freq, num in dicd.items():
             heapq.heappush(h, (freq, num))
             if len(h) > k:
