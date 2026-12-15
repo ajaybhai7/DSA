@@ -34,11 +34,13 @@ class Solution(object):
 # aur jo hamara x tha yani nums ke number usko hum 
             heapq.heappush(h, (freq, num)) # heap queue me push kar denge pahle frq fir
 # value 
-            if len(h) > k: # agar freq
-                heapq.heappop(h)
-        while h:
-            freq, num = heapq.heappop(h)
+            if len(h) > k: # agar freq k value ho jaye to overflow ko hatana 
+                heapq.heappop(h) # comparison karke extra ko pop kar do
+        while h: # jabtak h bhara hai 
+            freq, num = heapq.heappop(h) # freq ko hatate jana hai bas num ko chhodna last
+# num
             res.append(num)
+            
         return res
 nums = [1,2,1,2,1,2,3,1,3,2]
 k = 2
